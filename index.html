@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zwakke werkwoorden in de verleden tijd | Brugklas gymnasium</title>
+<style>
+:root{color-scheme:light;--paper:#f7f3ea;--card:#fffdf7;--ink:#202820;--muted:#4e5c50;--line:#d9d9ca;--dark:#203c34;--accent:#245648;--green:#e3eee2;--clay:#8d3b2b;--claylight:#f6e5da}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.12rem/1.46 system-ui,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,summary:focus-visible,h2:focus-visible,a:focus-visible{outline:3px solid #a14d33;outline-offset:4px}
+header{background:var(--dark);color:#fffdf4;border-bottom:5px solid #b8684f}
+.top,main,.controls{max-width:1280px;margin:auto;padding-inline:clamp(18px,4vw,54px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-block:14px}
+.top strong{font-size:1.04rem}
+.top span{display:block;font-size:.88rem;color:#e6eee5}
+.top button{background:transparent;border:1px solid #b4c8bc;color:white;padding:.4rem .72rem;border-radius:7px;font-size:.9rem}
+main{padding-block:20px 30px;min-height:calc(100vh - 148px)}
+nav{display:flex;gap:6px;overflow-x:auto;padding:4px 4px 12px;margin-inline:-4px}
+nav button{border:1px solid var(--line);background:var(--card);color:var(--dark);border-radius:6px;padding:.43rem .7rem;white-space:nowrap;font-size:.88rem;font-weight:650}
+nav button[aria-current]{background:var(--dark);border-color:var(--dark);color:#fff}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:8px;padding:clamp(20px,3.8vw,48px)}
+[hidden]{display:none!important}
+.time{color:var(--clay);font-weight:750;font-size:.94rem;margin:0 0 .5rem}
+h2{font:700 clamp(2.3rem,5vw,4.15rem)/1.03 Georgia,serif;letter-spacing:-.04em;margin:0 0 .65rem;max-width:960px}
+h3{font-size:1.13rem;margin:0 0 .45rem}
+p{margin:0 0 .7rem}
+.lead{max-width:850px;font-size:clamp(1.12rem,2.3vw,1.55rem);line-height:1.38;color:var(--muted);margin-bottom:1.18rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:1rem 0}
+.tile{border:1px solid var(--line);background:#faf8ef;border-radius:9px;padding:.85rem 1rem;min-width:0}
+.tile p:last-child,.answer p:last-child,aside p:last-child{margin-bottom:0}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+.type-card{background:var(--dark);color:#fffdf7;padding:clamp(18px,3vw,38px);border-radius:10px}
+.type-card p{font:700 clamp(1.8rem,4.9vw,3.6rem)/1.1 Georgia,serif;margin:.15rem 0 .75rem;white-space:nowrap}
+.type-card p:last-child{margin-bottom:0}
+.type-card em{font-style:normal;color:#f5bc9b}
+.type-card span{color:#dfece2;font-size:.9rem}
+.prompt{border-left:4px solid #a85640;background:var(--claylight);padding:.73rem 1rem;border-radius:0 7px 7px 0;margin:1rem 0;font-weight:600}
+ol,ul{margin:.35rem 0 .7rem;padding-left:1.45rem}
+li{margin:.32rem 0;padding-left:.14rem}
+.strong{font-weight:750;color:var(--accent)}
+.wordline{font-size:1.24rem;font-weight:670}
+details{margin-top:.85rem;border:1px solid #b7cabc;border-radius:8px;background:var(--green)}
+summary{font-weight:700;color:var(--dark);padding:.65rem .85rem;cursor:pointer}
+.answer{padding:0 .85rem .75rem}
+aside{margin-top:1.1rem;padding:.85rem 1rem;border:1px dashed #a7aa96;border-radius:8px;background:#f6f4ea;font-size:1rem}
+aside h3{font-size:1rem}
+footer{border-top:1px solid var(--line);background:var(--paper)}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-block:12px}
+.controls button,.option{border:1px solid var(--dark);border-radius:7px;background:var(--dark);color:white;padding:.47rem .85rem;font-weight:700}
+.controls button:disabled{opacity:.45;cursor:default}
+.controls output{font-size:.9rem;color:var(--muted);text-align:center}
+.pairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:.8rem}
+.pairs .tile{font-size:1.32rem;text-align:center;font-weight:720}
+ .table-scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:.4rem}
+th,td{text-align:left;padding:.3rem .48rem;border-bottom:1px solid #bccdbd;vertical-align:top}
+.quiz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:1rem 0}
+.option{background:#fffdf7;color:var(--dark);margin:0 .15rem .25rem 0;font-size:1rem}
+.option[aria-pressed=true]{background:var(--dark);color:white}
+.feedback{min-height:1.55em;font-size:.98rem;margin:.27rem 0 0;color:var(--dark);font-weight:580}
+.feedback.retry{color:var(--clay)}
+.story{font-size:clamp(1.05rem,2.1vw,1.32rem);line-height:1.65}
+.story em{font-size:.85em;color:var(--muted)}
+.practice .tile h3{color:var(--accent)}
+.practice .lead{margin-bottom:.75rem}
+@media(min-width:1050px){.practice .routes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.small{color:var(--muted);font-size:.95rem}
+@media(max-width:710px){.hero,.grid,.quiz{grid-template-columns:1fr}.pairs{grid-template-columns:repeat(2,minmax(0,1fr))}.type-card p{font-size:2rem}.top{align-items:flex-start}.panel{padding:21px}.top button{max-width:132px}.controls button{padding:.4rem .57rem}}
+@media print{header,nav,footer,button,summary{display:none!important}main{padding:0}.panel,.panel[hidden]{display:block!important;break-after:page;margin:0;border:0;padding:20px}.panel:last-of-type{break-after:auto}.teacher[hidden],details>.answer{display:block!important}body{background:white}.panel h2{font-size:32px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div><strong>Nederlands · Brugklas gymnasium</strong><span>Werkwoordspelling · § 9 · 50 minuten</span></div>
+    <button type="button" id="notes" aria-pressed="false">Docentnotities tonen</button>
+  </div>
+</header>
+<main>
+<nav aria-label="Lesfasen">
+  <button type="button" data-page="0">Terugblik pvtt</button><button type="button" data-page="1">Start</button>
+  <button type="button" data-page="2">Klanken</button>
+  <button type="button" data-page="3">Spellingregel</button>
+  <button type="button" data-page="4">Inoefening</button>
+  <button type="button" data-page="5">Taalproef</button>
+  <button type="button" data-page="6">Olympus</button>
+  <button type="button" data-page="7">Foutenjacht</button>
+  <button type="button" data-page="8">Evaluatie</button>
+</nav>
+
+<section class="panel" aria-labelledby="title-terugblik">
+<p class="time">0–3 min · Terugblik pvtt</p>
+<h2 id="title-terugblik" tabindex="-1">De persoonsvorm tegenwoordige tijd</h2>
+<p class="lead">De spelling van de persoonsvorm hangt af van het onderwerp en de plaats van <em>jij</em> of <em>je</em>.</p>
+<div class="grid">
+<div class="tile"><h3>Van stam naar ik-vorm</h3>
+<p>Haal <strong>-en</strong> van het hele werkwoord af. Dat is de stam. Pas zo nodig de spelling aan om de ik-vorm te schrijven.</p>
+<p><em>Maken → mak → ik maak.</em><br><em>Reizen → reiz → ik reis.</em><br><em>Remmen → remm → ik rem.</em></p>
+<p>Voor de spelling van de persoonsvorm ga je uit van de <strong>ik-vorm</strong>.</p>
+</div>
+<div class="tile"><h3>Welke vorm gebruik je?</h3>
+<p><strong>Ik</strong> → ik-vorm. <em>Ik vind.</em></p>
+<p><strong>Jij/je vóór de persoonsvorm</strong>, en <strong>hij, zij, het, u</strong> of een ander enkelvoudig onderwerp → ik-vorm + t.<br><em>Jij vindt. De leerling vindt. Vindt u dat ook?</em></p>
+<p><strong>Jij/je als onderwerp achter de persoonsvorm</strong> → ik-vorm. <em>Vind jij? Vandaag vind je iets.</em></p>
+<p><strong>Meervoud</strong> → bij deze werkwoorden dezelfde vorm als het hele werkwoord. <em>Wij vinden. De leerlingen vinden.</em></p>
+</div></div>
+<div class="prompt"><p>Eindigt de ik-vorm al op <strong>t</strong>? Dan schrijf je die t één keer. <em>Ik wacht → zij wacht.</em></p>
+<p>Bij <em>Vindt je broer dat ook?</em> is <strong>je broer</strong> het onderwerp. Daarom schrijf je <em>vind + t</em>. Bij <em>Vind je dat ook?</em> is <strong>je</strong> het onderwerp en gebruik je <em>vind</em>.</p></div>
+<aside class="teacher" hidden><h3>Docent · 3 min</h3><p>Loop de voorbeelden kort langs. Benoem het verschil tussen stam en ik-vorm. Benadruk dat de regel voor jij/je achter de persoonsvorm alleen geldt als jij/je het onderwerp is. De voorbeelden volgen de gewone spellingregel. Werkwoorden met eigen vormen, zoals zijn, kunnen en willen, vragen afzonderlijke aandacht.</p><p>Maak daarna de overgang naar de verleden tijd: ook daarbij zijn de ik-vorm en het onderwerp nodig, en kies je bij zwakke werkwoorden de uitgang -te(n) of -de(n).</p></aside>
+</section><section class="panel" aria-labelledby="title-start" hidden="">
+  <div class="hero">
+    <div>
+      <p class="time">3–6 min · Denk, overleg, stem</p>
+      <h2 id="title-start" tabindex="-1">Zwakke werkwoorden in de verleden tijd</h2>
+      <p class="lead">Je schrijft de persoonsvorm met <strong>-te(n)</strong> of <strong>-de(n)</strong> en legt uit hoe je kiest.</p>
+      <p>Welke twee verleden tijden eindigen op <strong>-te</strong>? Wat denk je dat hun hele werkwoorden gemeen hebben? Denk eerst zelf. Vergelijk je keuze daarna met je buur.</p>
+    </div>
+    <div class="type-card">
+      <span>Vergelijk</span>
+      <p>blaffen → blaf<em>te</em></p>
+      <p>geloven → geloof<em>de</em></p>
+      <p>dansen → dans<em>te</em></p>
+    </div>
+  </div>
+  <details><summary>Toon antwoord</summary><div class="answer"><p><strong>Blafte</strong> en <strong>danste</strong> eindigen op <strong>-te</strong>. Haal <em>-en</em> weg bij <em>blaffen</em> en <em>dansen</em>. Dan eindigen de vormen op <strong>f</strong> en <strong>s</strong>. Bij <em>geloven</em> houd je <em>gelov</em> over. De <strong>v</strong> geeft <strong>-de</strong>.</p></div></details>
+  <aside class="teacher" hidden><h3>Docent · 3 min</h3><p><strong>Vooraf:</strong> zet het digibord klaar. Leerlingen gebruiken een wisbordje en stift. Voor de evaluatie krijgen ze een exitbriefje en gebruiken ze een pen. Open de antwoorden pas na de bespreking. Gebruik de tijden bovenaan als lestijd vanaf de start.</p><p>Geef 30 seconden om zelf te denken en 30 seconden om te overleggen. Gebruik 2 minuten om te stemmen en de beslissende letters te benoemen. De les volgt § 9, met een verkorte Olympusopdracht en eigen oefenzinnen.</p></aside>
+</section>
+
+<section class="panel" aria-labelledby="title-klank" hidden>
+  <p class="time">6–11 min · Klankonderzoek in tweetallen</p>
+  <h2 id="title-klank" tabindex="-1">Voel je je stembanden trillen?</h2>
+  <p class="lead">Leg twee vingers zacht tegen je keel. Zeg om de beurt lang <strong>zzz</strong> en <strong>sss</strong>. Bij welke klank voel je trillingen?</p>
+  <div class="grid">
+    <div class="tile"><h3>Vergelijk nog een paar</h3><p>Zeg <strong>vvv</strong> en <strong>fff</strong>. Hoor of voel je hetzelfde verschil? Wissel van rol en vergelijk je waarneming.</p></div>
+    <div class="tile"><h3>Zoek het patroon</h3><p>Lees <strong>grazen → graasde</strong> en <strong>missen → miste</strong> hardop. Noteer op je wisbordje welke letter vóór <em>-en</em> staat bij <em>grazen</em> en bij <em>missen</em>. Benoem daarna welke uitgang daarbij hoort.</p></div>
+  </div>
+  <details><summary>Toon wat je kunt ontdekken</summary><div class="answer"><p>Bij een stemhebbende <strong>z</strong> of <strong>v</strong> trillen je stembanden. <strong>S</strong> en <strong>f</strong> zijn stemloos. In <em>grazen</em> leidt de <strong>z</strong> tot <strong>-de</strong>. In <em>missen</em> leidt de <strong>s</strong> tot <strong>-te</strong>.</p></div></details>
+  <aside class="teacher" hidden><h3>Docent · 5 min</h3><p>Doe het 1 minuut voor. Laat duo’s 2 minuten vergelijken. Gebruik de laatste 2 minuten voor het patroon en vraag waarom <em>ik graas</em> misleidend kan zijn. Bij sommige leerlingen klinkt de v of z van zichzelf vrij stemloos. Doe het verschil zo nodig zelf voor en gebruik de geschreven werkwoorden bij het formuleren van de spellingregel.</p></aside>
+</section>
+
+<section class="panel" aria-labelledby="title-regel" hidden>
+  <p class="time">11–18 min · Samen voordoen</p>
+  <h2 id="title-regel" tabindex="-1">Kies je voor -te(n) of -de(n)?</h2>
+  <div class="grid">
+    <div class="tile"><h3>Kies de uitgang</h3><ol>
+      <li>Schrijf het hele werkwoord en haal <strong>-en</strong> weg.</li>
+      <li>Eindigt wat overblijft op <strong>t, x, f, k, s, ch</strong> of <strong>p</strong>? Kies <strong>-te(n)</strong>. Anders kies je <strong>-de(n)</strong>.</li>
+      <li>Plak de uitgang achter de <strong>ik-vorm</strong>. In het meervoud schrijf je ook de <strong>n</strong>.</li>
+    </ol><p class="small">Ezelsbruggetje uit § 9 · ’<strong>t</strong> e<strong>x</strong>-<strong>f</strong>o<strong>ksch</strong>aa<strong>p</strong></p></div>
+    <div class="tile"><h3>Volg de stappen</h3><p><strong>roven</strong> → rov → v → ik roof → <strong>roofde / roofden</strong></p><p><strong>juichen</strong> → juich → ch → ik juich → <strong>juichte / juichten</strong></p><p><strong>landen</strong> → land → d → ik land → <strong>landde / landden</strong></p></div>
+  </div>
+  <p class="prompt">Schrijf de verleden tijd van <em>vergroten</em> bij <em>de fotograaf</em> én bij <em>de fotografen</em>. Houd je antwoord tegelijk omhoog.</p>
+  <details><summary>Toon antwoorden</summary><div class="answer"><p>De fotograaf <strong>vergrootte</strong>. De fotografen <strong>vergrootten</strong>. <em>Vergroten</em> zonder <em>-en</em> wordt <em>vergrot</em>. De <strong>t</strong> geeft <strong>-te(n)</strong>. Die uitgang komt achter <em>vergroot</em>.</p></div></details>
+  <aside class="teacher" hidden><h3>Docent · 7 min</h3><p>Modelleer <em>roven</em> en <em>juichen</em> (3 min). Laat een leerling <em>landen</em> uitleggen (1 min). Laat iedereen de twee vormen van <em>vergroten</em> opschrijven, tegelijk tonen en toelichten (3 min). Wijs bij een enkele t of d aan welke letter al in de ik-vorm zit.</p></aside>
+</section>
+
+<section class="panel practice" aria-labelledby="title-practice" hidden>
+  <p class="time">18–25 min · Eerst zelf, daarna vergelijken</p>
+  <h2 id="title-practice" tabindex="-1">Oefenen met -te(n) en -de(n)</h2>
+  <p class="lead">Maak één route. Vergelijk daarna één antwoord met iemand die dezelfde route heeft gemaakt.</p>
+  <div class="grid routes">
+    <div class="tile">
+      <h3>Route A · Met stappenplan</h3>
+      <p>Noteer per zin de beslissende letter, de ik-vorm en de persoonsvorm in de verleden tijd.</p>
+      <p class="small"><strong>Voorbeeld</strong> · <em>blaffen → blaff → f → ik blaf → de honden blaften</em></p>
+      <ol>
+        <li>Gisteren … de kok de soep. <em>(koken)</em></li>
+        <li>Vroeger … de buren op de hoek. <em>(leven)</em></li>
+        <li>Gisteren … de bezoekers een uur. <em>(wachten)</em></li>
+      <li>Gisteren … de hond door de tuin. <em>(rennen)</em></li><li>Vorige week … de kinderen hun opa. <em>(bellen)</em></li></ol>
+      <p class="small">Haal <strong>-en</strong> weg. Eindigt wat overblijft op <strong>t, x, f, k, s, ch</strong> of <strong>p</strong>? Kies <strong>-te(n)</strong>. Anders kies je <strong>-de(n)</strong>. Plak de uitgang achter de ik-vorm. In het meervoud schrijf je ook de <strong>n</strong>.</p>
+    </div>
+    <div class="tile">
+      <h3>Route B · Zelfstandig invullen</h3>
+      <p>Schrijf de persoonsvorm in de verleden tijd. Noteer bij zin 2 ook het onderwerp en leg uit waarom je die uitgang kiest.</p>
+      <ol>
+        <li>Op het plein … het meisje. <em>(dansen)</em></li>
+        <li>Vorig jaar … mijn buren naar Breda. <em>(verhuizen)</em></li>
+        <li>Gisteren … twee leerlingen de computers. <em>(starten)</em></li>
+      <li>Na de wedstrijd … de scheidsrechter meteen. <em>(antwoorden)</em></li><li>In de keuken … de soep tien minuten. <em>(pruttelen)</em></li></ol>
+    </div>
+    <div class="tile">
+      <h3>Route C · Fouten verklaren</h3>
+      <p>Verbeter de vetgedrukte persoonsvormen. Leg per zin uit waar de schrijver de fout maakte.</p>
+      <ol>
+        <li>Na de wedstrijd <strong>juichden</strong> de spelers. <em>(juichen)</em></li>
+        <li>De coach van de junioren <strong>antwoorde</strong> meteen. <em>(antwoorden)</em></li>
+      <li>Vorig jaar <strong>verhuiste</strong> de familie naar Breda. <em>(verhuizen)</em></li><li>De fotograaf <strong>vergrote</strong> de foto. <em>(vergroten)</em></li></ol>
+      <p>Herschrijf zin 2 met <em>de coaches van de junioren</em> als onderwerp. Wat verandert er aan de persoonsvorm?</p>
+    </div>
+  </div>
+  <details><summary>Toon antwoorden route A</summary><div class="answer">
+    <ol>
+      <li><em>koken</em> → k → ik kook → <strong>kookte</strong>. <em>De kok</em> is enkelvoud.</li>
+      <li><em>leven</em> → v → ik leef → <strong>leefden</strong>. <em>De buren</em> is meervoud.</li>
+      <li><em>wachten</em> → t → ik wacht → <strong>wachtten</strong>. <em>De bezoekers</em> is meervoud. Je schrijft <em>wacht</em> + <em>ten</em>.</li>
+    <li><em>rennen</em> → n → ik ren → <strong>rende</strong>. <em>De hond</em> is enkelvoud.</li><li><em>bellen</em> → l → ik bel → <strong>belden</strong>. <em>De kinderen</em> is meervoud.</li></ol>
+  </div></details>
+  <details><summary>Toon antwoorden route B</summary><div class="answer">
+    <ol>
+      <li><strong>danste</strong>. De <em>s</em> geeft <em>-te</em>.</li>
+      <li><strong>verhuisden</strong>. De <em>z</em> in <em>verhuizen</em> bepaalt de uitgang. <em>Mijn buren</em> is het onderwerp en is meervoud. Daarom schrijf je <em>verhuis</em> + <em>den</em>.</li>
+      <li><strong>startten</strong>. De <em>t</em> geeft <em>-ten</em> in het meervoud. De <em>t</em> van <em>start</em> blijft staan.</li>
+    <li><strong>antwoordde</strong>. De ik-vorm <em>antwoord</em> krijgt <em>-de</em>. De scheidsrechter is enkelvoud.</li><li><strong>pruttelde</strong>. De <em>l</em> geeft <em>-de</em>. <em>De soep</em> is enkelvoud.</li></ol>
+  </div></details>
+  <details><summary>Toon antwoorden route C</summary><div class="answer">
+    <ol>
+      <li><strong>juichten</strong>. De schrijver koos <em>-den</em>. <em>Juichen</em> zonder <em>-en</em> eindigt op <em>ch</em>, dus je schrijft <em>juich</em> + <em>ten</em>.</li>
+      <li><strong>antwoordde</strong>. De schrijver vergat een <em>d</em>. Bij <em>de coach van de junioren</em> bepaalt <em>coach</em> het enkelvoud. Je schrijft <em>antwoord</em> + <em>de</em>.</li>
+    <li><strong>verhuisde</strong>. De schrijver koos <em>-te</em> door de <em>s</em> in de ik-vorm. De <em>z</em> in <em>verhuizen</em> bepaalt de uitgang <em>-de</em>.</li><li><strong>vergrootte</strong>. De schrijver vergat de tweede <em>t</em>. Je schrijft de ik-vorm <em>vergroot</em> + <em>te</em>.</li></ol>
+    <p>De coaches van de junioren <strong>antwoordden</strong> meteen. <em>Coaches</em> is meervoud. Je voegt een <strong>n</strong> toe aan <em>antwoordde</em>.</p>
+  </div></details>
+  <aside class="teacher" hidden><h3>Docent · 7 min</h3><p>Gebruik <em>vergrootte</em> en <em>vergrootten</em> uit de vorige fase om een route toe te wijzen. Kies A voor leerlingen die nog hulp nodig hebben bij de stappen. Kies B voor leerlingen die de regel zelfstandig kunnen toepassen. Kies C voor leerlingen die zelf kunnen uitleggen waarom beide vormen van <em>vergroten</em> twee t’s hebben en waardoor het meervoud een extra <em>n</em> krijgt.</p><p>Geef 4 minuten schrijftijd en 1 minuut om binnen dezelfde route één antwoord te vergelijken. Open de antwoordmodellen in de laatste 2 minuten. Laat bij B de <em>z</em> in <em>verhuizen</em> benoemen. Vraag bij C welk woord in <em>de coach van de junioren</em> het enkelvoud bepaalt.</p></aside>
+</section>
+
+<section class="panel" aria-labelledby="title-proef" hidden>
+  <p class="time">25–32 min · Taalproef in tweetallen</p>
+  <h2 id="title-proef" tabindex="-1">Kun je een woord vervoegen dat niet bestaat?</h2>
+  <p class="lead">Stel dat dit zwakke werkwoorden zijn. Schrijf per woord de ik-vorm en de verleden tijd bij <strong>ik</strong> en bij <strong>wij</strong>. Noteer ernaast de letter of letters uit het hele werkwoord die je keuze bepalen.</p>
+  <div class="pairs">
+    <div class="tile">dreften</div><div class="tile">krunken</div><div class="tile">prachen</div>
+    <div class="tile">verzoven</div><div class="tile">vrixen</div><div class="tile">vuinden</div>
+  </div>
+  <p class="prompt">Klaar? Bedenk twee zwakke nepwerkwoorden waarvan de ik-vormen op dezelfde letter eindigen, terwijl het ene <em>-te</em> krijgt en het andere <em>-de</em>. Ruil met je buren.</p>
+  <details><summary>Toon antwoordmodel</summary><div class="answer">
+    <div class="table-scroll" role="region" aria-label="Antwoordtabel" tabindex="0"><table><thead><tr><th>Hele werkwoord</th><th>Beslissend</th><th>Ik-vorm</th><th>Ik (vt)</th><th>Wij (vt)</th></tr></thead><tbody>
+      <tr><td>dreften</td><td>t</td><td>dreft</td><td>dreftte</td><td>dreftten</td></tr>
+      <tr><td>krunken</td><td>k</td><td>krunk</td><td>krunkte</td><td>krunkten</td></tr>
+      <tr><td>prachen</td><td>ch</td><td>prach</td><td>prachte</td><td>prachten</td></tr>
+      <tr><td>verzoven</td><td>v</td><td>verzoof</td><td>verzoofde</td><td>verzoofden</td></tr>
+      <tr><td>vrixen</td><td>x</td><td>vrix</td><td>vrixte</td><td>vrixten</td></tr>
+      <tr><td>vuinden</td><td>d</td><td>vuind</td><td>vuindde</td><td>vuindden</td></tr>
+    </tbody></table></div>
+    <p>Voorbeeld bij de uitdaging: <em>drufen → druufte</em> en <em>druven → druufde</em>. De ik-vorm is in beide gevallen <strong>druuf</strong>.</p>
+  </div></details>
+  <aside class="teacher" hidden><h3>Docent · 7 min</h3><p>Laat leerlingen 3 minuten individueel schrijven en 2 minuten in duo’s vergelijken. Bespreek de laatste 2 minuten vooral <em>dreftte</em>, <em>verzoofde</em> en <em>vuindden</em>. Laat steeds de keuze onderbouwen met het hele werkwoord.</p></aside>
+</section>
+
+<section class="panel" aria-labelledby="title-olympus" hidden>
+  <p class="time">32–39 min · Schrijven en controleren</p>
+  <h2 id="title-olympus" tabindex="-1">Een bericht vanaf de Olympus</h2>
+  <p class="lead">Schrijf de acht persoonsvormen in de verleden tijd. Noteer het onderwerp bij nummer 1 en 5. Leg bij nummer 3 uit welke letter je keuze bepaalt.</p>
+  <div class="tile story">
+    <p>De oude Grieken <strong>[1]</strong> <em>(bouwen)</em> tempels voor hun goden. Op de Olympus <strong>[2]</strong> <em>(wonen)</em> Zeus en Hera. Zeus <strong>[3]</strong> <em>(geloven)</em> in de kracht van zijn bliksemschichten. Poseidon <strong>[4]</strong> <em>(heersen)</em> over de zee. Wanneer hij zijn drietand optilde, <strong>[5]</strong> <em>(razen)</em> de golven. De zeelieden <strong>[6]</strong> <em>(wachten)</em> op rust.<span> Een godin <strong>[7]</strong> <em>(redden)</em> de zeelieden. Daarna <strong>[8]</strong> <em>(rusten)</em> iedereen uit.</span></p>
+  </div>
+  <p class="prompt">Laat je wisbordje aan je buur zien. Vergelijk de antwoorden en bespreek bij een verschil welke stap je opnieuw kunt bekijken.</p>
+  <details><summary>Toon antwoordmodel</summary><div class="answer"><p><strong>1</strong> bouwden · <strong>2</strong> woonden · <strong>3</strong> geloofde · <strong>4</strong> heerste · <strong>5</strong> raasden · <strong>6</strong> wachtten<span> · <strong>7</strong> redde · <strong>8</strong> rustte</span></p><p>Onderwerpen: <strong>1</strong> de oude Grieken en <strong>5</strong> de golven. <strong>3</strong> <em>geloven</em> → <em>gelov</em> → v → <em>geloof</em> + <em>de</em>.</p></div></details>
+  <aside class="teacher" hidden><h3>Docent · 7 min</h3><p>Geef 3 minuten schrijftijd en 2 minuten voor de uitwisseling. Bespreek 2 minuten. Vraag bij <em>raasden</em> wie of wat er raasde en waarom de <em>s</em> in <em>raas</em> tot een verkeerde keuze kan leiden. Bij <em>wachtten</em> geeft de <em>t</em> van <em>wacht</em> de doorslag.</p></aside>
+</section>
+
+<section class="panel" aria-labelledby="title-fouten" hidden>
+  <p class="time">39–45 min · Stem en verbeter</p>
+  <h2 id="title-fouten" tabindex="-1">Foutenjacht</h2>
+  <p class="lead">Steek één vinger op voor de eerste vorm of twee voor de tweede. Leg je keuze uit. Klik daarna op de vorm om de feedback te zien.</p>
+  <div class="quiz">
+    <div class="tile" role="group" aria-label="Vraag 1">
+      <h3>1. Gisteren … de storm. <em>(razen)</em></h3>
+      <button type="button" class="option" aria-pressed="false" data-feedback="Kijk naar de z in razen. Die geeft -de.">raaste</button>
+      <button type="button" class="option" aria-pressed="false" data-correct data-feedback="Goed. Razen geeft z en dus -de. Raas + de wordt raasde.">raasde</button>
+      <p class="feedback" aria-live="polite"></p>
+    </div>
+    <div class="tile" role="group" aria-label="Vraag 2">
+      <h3>2. Vorige week … de vliegtuigen. <em>(landen)</em></h3>
+      <button type="button" class="option" aria-pressed="false" data-correct data-feedback="Goed. Land + den wordt landden. De vliegtuigen is meervoud.">landden</button>
+      <button type="button" class="option" aria-pressed="false" data-feedback="Vorige week wijst op de verleden tijd. Plak -den achter land.">landen</button>
+      <p class="feedback" aria-live="polite"></p>
+    </div>
+    <div class="tile" role="group" aria-label="Vraag 3">
+      <h3>3. Nu … de kinderen buiten. <em>(spelen)</em></h3>
+      <button type="button" class="option" aria-pressed="false" data-correct data-feedback="Goed. Nu wijst hier op de tegenwoordige tijd. De kinderen is meervoud.">spelen</button>
+      <button type="button" class="option" aria-pressed="false" data-feedback="Speelden is verleden tijd. Welk woord geeft aan dat het hier om de tegenwoordige tijd gaat?">speelden</button>
+      <p class="feedback" aria-live="polite"></p>
+    </div>
+    <div class="tile" role="group" aria-label="Vraag 4">
+      <h3>4. Gisteren … zij in haar eentje de ramen. <em>(poetsen)</em></h3>
+      <button type="button" class="option" aria-pressed="false" data-feedback="Haal -en weg bij poetsen. De laatste letter is s. Die geeft -te.">poetsde</button>
+      <button type="button" class="option" aria-pressed="false" data-correct data-feedback="Goed. Poets + te wordt poetste. De s bepaalt de uitgang.">poetste</button>
+      <p class="feedback" aria-live="polite"></p>
+    </div>
+  <div class="tile" role="group" aria-label="Vraag 5"><h3>5. Gisteren … de klas de dieren in de dierentuin. <em>(fotograferen)</em></h3><button type="button" class="option" aria-pressed="false" data-feedback="Goed. Fotograferen zonder -en eindigt op r. Fotografeer + de wordt fotografeerde." data-correct="">fotografeerde</button><button type="button" class="option" aria-pressed="false" data-feedback="Kijk naar de r in fotograferen zonder -en. Die geeft -de.">fotografeerte</button><p class="feedback" aria-live="polite"></p></div><div class="tile" role="group" aria-label="Vraag 6"><h3>6. Na de pauze … de leerlingen hun laptops. <em>(starten)</em></h3><button type="button" class="option" aria-pressed="false" data-feedback="De zin staat in de verleden tijd. Start + ten wordt startten.">starten</button><button type="button" class="option" aria-pressed="false" data-feedback="Goed. De t van start blijft staan. Het meervoud krijgt -ten." data-correct="">startten</button><p class="feedback" aria-live="polite"></p></div></div>
+  <aside class="teacher" hidden><h3>Docent · 6 min</h3><p>Gebruik ongeveer 45 seconden per vraag om te stemmen en de keuze kort uit te leggen. Gebruik de laatste anderhalve minuut voor de grootste twijfel. Vraag bij nummer 4 wat er verandert als zij naar meer personen verwijst.<em>zij</em> naar meer personen verwijst.</p></aside>
+</section>
+
+<section class="panel" aria-labelledby="title-exit" hidden>
+  <p class="time">45–50 min · Evaluatie</p>
+  <h2 id="title-exit" tabindex="-1">Kun je je keuze uitleggen?</h2>
+  <p class="lead">Schrijf je naam op het exitbriefje. Vul de drie persoonsvormen in en leg bij zin 1 in één zin uit hoe je de uitgang kiest.</p>
+  <ol class="wordline">
+    <li>Gisteren … de vos een kip uit het hok. <em>(roven)</em></li>
+    <li>Vorige week … de spelers voor het toernooi. <em>(trainen)</em></li>
+    <li>Gisteren … de spelers op de bus. <em>(wachten)</em></li>
+  </ol>
+  <p class="prompt">Vergelijk je antwoorden met het model op het bord. Verbeter één fout of noteer een stap die je kunt uitleggen. Kruis op je briefje aan wat bij je past. Je kunt kiezen voor <strong>Ik begrijp de regel goed en kan mijn keuze uitleggen</strong> of aangeven waarmee je nog wilt oefenen. Lever je briefje in.</p>
+  <details><summary>Toon antwoordmodel na het zelfstandig werken</summary><div class="answer"><p><strong>1</strong> roofde. <em>Roven</em> zonder <em>-en</em> eindigt op v. Daarom komt <em>-de</em> achter <em>roof</em>. <strong>2</strong> trainden. <em>Train</em> eindigt op n en <em>de spelers</em> is meervoud. Je schrijft <em>train</em> + <em>den</em>. <strong>3</strong> wachtten. <em>Wacht</em> + <em>-ten</em>, want de spelers is meervoud en <em>wacht</em> eindigt op t.</p></div></details>
+  <aside class="teacher" hidden><h3>Docent · 5 min</h3><p>Deel de exitbriefjes uit. Geef 3 minuten voor de drie zinnen en de uitleg. Toon daarna het antwoordmodel. Geef 1 minuut om één fout te verbeteren of een stap te noteren en 1 minuut om de terugblik aan te kruisen. Verzamel de briefjes en vergelijk de zelfinschatting met de antwoorden.</p></aside>
+</section>
+</main>
+<footer>
+  <div class="controls">
+    <button type="button" id="prev">← Vorige</button>
+    <output id="position" aria-live="polite"></output>
+    <button type="button" id="next">Volgende →</button>
+  </div>
+</footer>
+<script>
+const pages = [...document.querySelectorAll('.panel')];
+const tabs = [...document.querySelectorAll('[data-page]')];
+const notes = document.querySelector('#notes');
+const prev = document.querySelector('#prev');
+const next = document.querySelector('#next');
+const position = document.querySelector('#position');
+let current = 0;
+
+function showPage(index, moveFocus = true) {
+  current = index;
+  pages.forEach((page, number) => {
+    page.hidden = number !== index;
+    if (number === index) {
+      tabs[number].setAttribute('aria-current', 'step');
+    } else {
+      tabs[number].removeAttribute('aria-current');
+    }
+  });
+  prev.disabled = index === 0;
+  next.disabled = index === pages.length - 1;
+  position.textContent = tabs[index].textContent + ' · ' + (index + 1) + ' van ' + pages.length;
+  if (moveFocus) {
+    pages[index].querySelector('h2').focus({preventScroll:true});
+    window.scrollTo(0, 0);
+  }
+}
+
+tabs.forEach(tab => tab.addEventListener('click', () => showPage(Number(tab.dataset.page))));
+prev.addEventListener('click', () => showPage(current - 1));
+next.addEventListener('click', () => showPage(current + 1));
+notes.addEventListener('click', () => {
+  const visible = notes.getAttribute('aria-pressed') !== 'true';
+  notes.setAttribute('aria-pressed', String(visible));
+  notes.textContent = visible ? 'Docentnotities verbergen' : 'Docentnotities tonen';
+  document.querySelectorAll('.teacher').forEach(note => { note.hidden = !visible; });
+});
+document.querySelectorAll('.option').forEach(option => {
+  option.addEventListener('click', () => {
+    const group = option.closest('.tile');
+    group.querySelectorAll('.option').forEach(button => button.setAttribute('aria-pressed', String(button === option)));
+    const feedback = group.querySelector('.feedback');
+    feedback.classList.toggle('retry', !option.hasAttribute('data-correct'));
+    feedback.textContent = option.dataset.feedback;
+  });
+});
+showPage(0, false);
+</script>
+</body>
+</html>
